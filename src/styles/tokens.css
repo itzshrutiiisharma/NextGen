@@ -1,0 +1,33 @@
+:root {
+  /* Core B2B industrial palette */
+  --n: #081534;
+  --n-soft: #0f234f;
+  --b: #1f4fd8;
+  --b-dark: #163ba5;
+  --y: #ffb81c;
+  --s: #f2f5fa;
+  --s-deep: #e4eaf4;
+  --t: #8fb0ff;
+  --ink: #0a1733;
+  --ink-muted: #4b5c7a;
+  --line-light: rgba(8, 21, 52, 0.12);
+  --line-dark: rgba(255, 255, 255, 0.14);
+  --white: #ffffff;
+
+  /* Consistent radii */
+  --r-sm: 6px;
+  --r-md: 12px;
+  --r-lg: 16px;
+
+  /* 3-role corporate typography system + heavy rail display */
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-rail: 'Archivo', 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Rail & stage geometry */
+  --rail-w: clamp(82px, 7.2vw, 112px);
+  --header-h: 64px;
+  --container-max: 1240px;
+  --gutter: clamp(20px, 4vw, 56px);
+}

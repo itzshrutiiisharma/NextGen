@@ -1,0 +1,221 @@
+---
+import { HOME_NAV_LINKS, PAGE_NAV_LINKS } from '@/config/site';
+
+interface Props {
+  mode?: 'deck' | 'page';
+}
+
+const { mode = 'deck' } = Astro.props;
+const links = mode === 'deck' ? HOME_NAV_LINKS : PAGE_NAV_LINKS;
+const currentPath = Astro.url.pathname;
+---
+
+<header class="hd">
+  <a href={mode === 'deck' ? '#top' : '/'} class="hd__brand" aria-label="Newtech Engineering & Automation home" data-deck-link={mode === 'deck' ? 'hero' : undefined}>
+    <svg class="hd__logo" viewBox="0 0 36 36" width="34" height="34" aria-hidden="true">
+      <rect width="36" height="36" rx="7" fill="#ffb81c" />
+      <path d="M9 26V10l12 16V10" fill="none" stroke="#081534" stroke-width="3.2" stroke-linecap="square" />
+      <circle cx="27.5" cy="11.5" r="2.6" fill="#1f4fd8" />
+    </svg>
+    <span class="hd__title">
+      <strong>Newtech</strong>
+      <small>Engineering &amp; Automation</small>
+    </span>
+  </a>
+
+  <nav class="hd__nav" aria-label="Primary">
+    {links.map((link) => {
+      const isActive = mode === 'page' && currentPath === link.href;
+      return (
+        <a
+          href={link.href}
+          class:list={['hd__link', { 'is-active': isActive }]}
+          data-deck-link={mode === 'deck' ? link.panelId : undefined}
+        >
+          {link.label}
+        </a>
+      );
+    })}
+    <a
+      href={mode === 'deck' ? '#contact' : '/contact'}
+      class="nt-btn hd__cta"
+      data-deck-link={mode === 'deck' ? 'contact' : undefined}
+    >
+      Get a quote
+    </a>
+    <button
+      type="button"
+      class="hd__burger"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+      aria-label="Open menu"
+      data-menu-toggle
+    >
+      <span></span>
+      <span></span>
+    </button>
+  </nav>
+</header>
+
+<div class="hd-drawer" id="mobile-drawer" hidden data-mobile-drawer>
+  {links.map((link) => (
+    <a href={link.href} class="hd-drawer__link">
+      {link.label}
+    </a>
+  ))}
+  <a href="/contact" class="nt-btn hd-drawer__cta">Request a quote</a>
+</div>
+
+<style>
+  .hd {
+    position: fixed;
+    top: 12px;
+    left: 2vw;
+    right: 2vw;
+    z-index: 60;
+    height: var(--header-h);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 clamp(14px, 2.2vw, 26px);
+    border-radius: var(--r-md);
+    background: rgba(8, 21, 52, 0.92);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 12px 32px rgba(4, 10, 26, 0.3);
+  }
+
+  .hd__brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    text-decoration: none;
+  }
+
+  .hd__title {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+  }
+
+  .hd__title strong {
+    font-family: var(--font-display);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: #fff;
+  }
+
+  .hd__title small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #b5c6e6;
+    margin-top: 2px;
+  }
+
+  .hd__nav {
+    display: flex;
+    align-items: center;
+    gap: clamp(14px, 2vw, 26px);
+  }
+
+  .hd__link {
+    position: relative;
+    font-family: var(--font-body);
+    color: #e6eeff;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .hd__link:hover,
+  .hd__link.is-active {
+    color: var(--y);
+  }
+
+  .hd__cta {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .hd__burger {
+    display: none;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border-radius: var(--r-sm);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.06);
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+  }
+
+  .hd__burger span {
+    width: 18px;
+    height: 2px;
+    background: #fff;
+    transition: transform 0.2s ease;
+  }
+
+  .hd__burger[aria-expanded='true'] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .hd__burger[aria-expanded='true'] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .hd-drawer {
+    position: fixed;
+    top: 84px;
+    left: 2vw;
+    right: 2vw;
+    z-index: 59;
+    display: flex;
+    flex-direction: column;
+    padding: 16px 20px 22px;
+    border-radius: var(--r-md);
+    background: rgba(8, 21, 52, 0.97);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 20px 44px rgba(4, 10, 26, 0.45);
+  }
+
+  .hd-drawer[hidden] {
+    display: none;
+  }
+
+  .hd-drawer__link {
+    padding: 13px 0;
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .hd-drawer__cta {
+    margin-top: 16px;
+    width: 100%;
+  }
+
+  @media (max-width: 900px) {
+    .hd__link,
+    .hd__cta,
+    .hd__title small {
+      display: none;
+    }
+
+    .hd__burger {
+      display: inline-flex;
+    }
+  }
+</style>

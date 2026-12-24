@@ -1,0 +1,76 @@
+---
+interface Props {
+  index?: string;
+  label: string;
+  tone: 'dark' | 'blue' | 'light' | 'white' | 'amber';
+}
+
+const { label, tone } = Astro.props;
+---
+
+<div class:list={['vrail', `vrail--${tone}`]} aria-hidden="true">
+  <span class="vrail__text">{label}</span>
+</div>
+
+<style>
+  /* Pure borderless, background-free side column */
+  .vrail {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  /* Mathematically centered 90° counter-clockwise heading (reads bottom -> top) */
+  .vrail__text {
+    position: absolute;
+    left: 50%;
+    top: calc(50% + 28px);
+    transform: translate(-50%, -50%) rotate(-90deg);
+    transform-origin: center center;
+    white-space: nowrap;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-rail);
+    font-size: clamp(34px, 4.1vw, 56px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+  }
+
+  .vrail--dark,
+  .vrail--blue {
+    color: rgba(255, 255, 255, 0.94);
+  }
+
+  .vrail--white,
+  .vrail--light,
+  .vrail--amber {
+    color: #081534;
+  }
+
+  /* Dedicated small-phone layout: bold left-aligned heading with zero box or border */
+  @media (max-width: 640px) {
+    .vrail {
+      height: auto;
+      padding: 24px 20px 0;
+    }
+
+    .vrail__text {
+      position: static;
+      display: block;
+      transform: none;
+      font-size: clamp(26px, 7vw, 36px);
+      letter-spacing: 0.01em;
+    }
+  }
+</style>

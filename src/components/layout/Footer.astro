@@ -1,0 +1,70 @@
+---
+import { SITE_META } from '@/config/site';
+---
+
+<footer class="nt-footer">
+  <div class="nt-inner nt-footer__row">
+    <p>
+      <strong>{SITE_META.brand}</strong>
+      <span class="gstin">GSTIN {SITE_META.gstin}</span>
+    </p>
+    <div class="nt-footer__links">
+      <a href="/services">Services</a>
+      <a href="/work">Our work</a>
+      <a href="/facility">Facility</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .nt-footer {
+    background: var(--n);
+    color: #d6e0f2;
+    padding: 26px clamp(20px, 5vw, 68px);
+    border-top: 1px solid var(--line-dark);
+  }
+
+  .nt-footer__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .nt-footer p {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 14px;
+    font-size: 14px;
+  }
+
+  .gstin {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #9bb1d6;
+  }
+
+  .nt-footer__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+
+  .nt-footer__links a {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--y);
+    text-decoration: none;
+  }
+
+  .nt-footer__links a:hover {
+    text-decoration: underline;
+  }
+</style>

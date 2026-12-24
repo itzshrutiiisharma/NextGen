@@ -1,0 +1,215 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { CONTACT_INFO, SITE_META } from '@/config/site';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('contact');
+---
+
+<section
+  class="deck-panel deck-panel--blue"
+  id="contact"
+  data-panel-id={config.id}
+  style="--panel-z: 9"
+  aria-labelledby="contact-heading"
+>
+  <VerticalRail index={config.index} label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content contact-wrap">
+    <div class="nt-inner contact-layout">
+      <div class="contact-info" data-anim data-anim-start="0.02" data-anim-end="0.45" data-anim-y="36" data-m-rise>
+        <p class="nt-eyebrow nt-eyebrow--light">Direct Engineering Desk</p>
+        <h2 class="nt-heading" id="contact-heading">Talk to us about your part</h2>
+        <p class="contact-people">{CONTACT_INFO.people}</p>
+
+        <div class="contact-group">
+          {CONTACT_INFO.phones.map((phone) => (
+            <a href={phone.href} class="mono-link">{phone.display}</a>
+          ))}
+        </div>
+
+        <div class="contact-group">
+          {CONTACT_INFO.emails.map((email) => (
+            <a href={`mailto:${email}`}>{email}</a>
+          ))}
+        </div>
+
+        <div class="contact-address">
+          <p><strong>Works</strong><span>{CONTACT_INFO.worksAddress}</span></p>
+          <p><strong>Registered office</strong><span>{CONTACT_INFO.registeredOffice}</span></p>
+        </div>
+
+        <p class="contact-gstin">{SITE_META.brand} · GSTIN {SITE_META.gstin}</p>
+      </div>
+
+      <form
+        class="contact-form"
+        data-contact-form
+        novalidate
+        data-anim
+        data-anim-start="0.16"
+        data-anim-end="0.65"
+        data-anim-y="44"
+        data-m-rise
+      >
+        <label>
+          <span>Your name</span>
+          <input type="text" name="n" required autocomplete="name" placeholder="Your full name" />
+        </label>
+
+        <label>
+          <span>Company</span>
+          <input type="text" name="c" autocomplete="organization" placeholder="Company or plant name" />
+        </label>
+
+        <label>
+          <span>What do you need?</span>
+          <textarea
+            name="m"
+            rows="4"
+            required
+            placeholder="Jigs, fixtures, gauge, die, SPM, robotic cell or fabrication details..."
+          ></textarea>
+        </label>
+
+        <button type="submit" class="nt-btn contact-submit">Open email to send</button>
+        <p class="form-status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: clamp(28px, 4.5vw, 56px);
+    align-items: center;
+  }
+
+  .contact-people {
+    margin: 10px 0 14px;
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .contact-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+    margin-bottom: 14px;
+  }
+
+  .contact-group a {
+    color: var(--y);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .contact-group a.mono-link {
+    font-family: var(--font-mono);
+    font-size: 15px;
+  }
+
+  .contact-address {
+    margin-top: 18px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    display: grid;
+    gap: 10px;
+  }
+
+  .contact-address p {
+    margin: 0;
+    display: grid;
+    gap: 2px;
+  }
+
+  .contact-address strong {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .contact-address span {
+    font-size: 14px;
+    line-height: 1.45;
+    color: #f3f6ff;
+  }
+
+  .contact-gstin {
+    margin: 18px 0 0;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  .contact-form {
+    background: var(--white);
+    color: var(--ink);
+    padding: clamp(22px, 3vw, 32px);
+    border-radius: var(--r-lg);
+    box-shadow: 0 24px 48px rgba(8, 21, 52, 0.25);
+  }
+
+  .contact-form label {
+    display: block;
+    margin-bottom: 14px;
+  }
+
+  .contact-form label span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    display: block;
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #b4c0d4;
+    border-radius: var(--r-sm);
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--white);
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-color: var(--b);
+    box-shadow: 0 0 0 3px rgba(31, 79, 216, 0.16);
+  }
+
+  .contact-submit {
+    width: 100%;
+  }
+
+  .form-status {
+    margin: 10px 0 0;
+    font-size: 13px;
+    color: var(--b);
+    min-height: 18px;
+  }
+
+  .form-status.is-error {
+    color: #c22727;
+  }
+
+  @media (max-width: 900px) {
+    .contact-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

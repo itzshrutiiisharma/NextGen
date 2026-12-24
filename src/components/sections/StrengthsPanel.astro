@@ -1,0 +1,116 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { STRENGTHS } from '@/data/content';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('strengths');
+---
+
+<section
+  class="deck-panel deck-panel--light"
+  id="strengths"
+  data-panel-id={config.id}
+  style="--panel-z: 8"
+  aria-labelledby="strengths-heading"
+>
+  <VerticalRail index={config.index} label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content">
+    <div class="nt-inner">
+      <div data-anim data-anim-start="0.02" data-anim-end="0.3" data-anim-y="28" data-m-rise>
+        <p class="nt-eyebrow">Standards &amp; Mission</p>
+        <h2 class="nt-heading" id="strengths-heading">Why customers rely on us</h2>
+      </div>
+
+      <ul class="str-grid" data-anim data-anim-start="0.16" data-anim-end="0.56" data-anim-y="36" data-m-rise>
+        {STRENGTHS.map((item, idx) => (
+          <li>
+            <span class="str-idx">{String(idx + 1).padStart(2, '0')}</span>
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
+
+      <blockquote class="mission-quote" data-anim data-anim-start="0.44" data-anim-end="0.82" data-anim-y="42" data-m-rise>
+        <span class="quote-tag">Mission Statement</span>
+        “Constantly strive for excellence in technology &amp; engineering through continual improvement.”
+        <small>Our mission: 100% customer satisfaction. We turn “No” into “Yes”.</small>
+      </blockquote>
+
+      <p class="nt-lead support-note" data-anim data-anim-start="0.68" data-anim-end="0.96" data-anim-y="24" data-m-rise>
+        With a network of people from different fields and experience, we provide service round the
+        clock as per your requirement.
+      </p>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .str-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin: 24px 0 28px;
+    padding: 0;
+    list-style: none;
+  }
+
+  .str-grid li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--white);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 13px 16px;
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-light);
+    border-left: 4px solid var(--b);
+  }
+
+  .str-idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--b);
+  }
+
+  .mission-quote {
+    margin: 0 0 20px;
+    padding: clamp(22px, 3.2vw, 36px);
+    background: var(--y);
+    color: var(--n);
+    border-radius: var(--r-lg);
+    font-family: var(--font-display);
+    font-size: clamp(21px, 2.5vw, 30px);
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  .quote-tag {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.72;
+  }
+
+  .mission-quote small {
+    display: block;
+    font-family: var(--font-body);
+    font-size: clamp(14px, 1.15vw, 16px);
+    font-weight: 600;
+    margin-top: 12px;
+    letter-spacing: 0;
+  }
+
+  .support-note {
+    font-size: 15px;
+  }
+</style>

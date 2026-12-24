@@ -1,0 +1,164 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { WORK_GALLERY } from '@/data/content';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('work');
+---
+
+<section
+  class="deck-panel deck-panel--white"
+  id="work"
+  data-panel-id={config.id}
+  style="--panel-z: 6"
+  aria-labelledby="work-heading"
+>
+  <VerticalRail index={config.index} label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content work-content">
+    <div class="work-head nt-inner" data-anim data-anim-start="0" data-anim-end="0.22" data-anim-y="28" data-m-rise>
+      <div>
+        <p class="nt-eyebrow">Shop floor &amp; CAD desk</p>
+        <h2 class="nt-heading" id="work-heading">From our shop floor and design desk</h2>
+      </div>
+      <a href="/work" class="work-more">View full gallery →</a>
+    </div>
+
+    <div class="work-viewport" data-work-viewport>
+      <div class="work-track" data-work-track>
+        {WORK_GALLERY.map((item, idx) => (
+          <figure class="work-card">
+            <div class="work-card__img">
+              <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+              <span class="work-card__tag">{item.category}</span>
+            </div>
+            <figcaption>
+              <span class="work-card__idx">{String(idx + 1).padStart(2, '0')}</span>
+              <span>{item.title}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .work-content {
+    justify-content: center;
+  }
+
+  .work-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 26px;
+  }
+
+  .work-head .nt-heading {
+    margin-bottom: 0;
+  }
+
+  .work-more {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .work-viewport {
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .work-track {
+    display: flex;
+    gap: 22px;
+    width: max-content;
+    padding-bottom: 8px;
+    will-change: transform;
+  }
+
+  .work-card {
+    margin: 0;
+    width: min(370px, 74vw);
+    flex-shrink: 0;
+    background: var(--s);
+    border: 1px solid var(--line-light);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    box-shadow: 0 12px 28px rgba(8, 21, 52, 0.08);
+  }
+
+  .work-card__img {
+    position: relative;
+    height: min(44svh, 310px);
+    background: #0e1d3c;
+    overflow: hidden;
+  }
+
+  .work-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .work-card__tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    padding: 4px 9px;
+    border-radius: 4px;
+    background: rgba(8, 21, 52, 0.9);
+    color: var(--y);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .work-card figcaption {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    padding: 14px 16px;
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .work-card__idx {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--b);
+  }
+
+  @media (max-width: 900px) {
+    .work-viewport {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x mandatory;
+      padding-bottom: 10px;
+    }
+
+    .work-track {
+      transform: none !important;
+    }
+
+    .work-card {
+      width: 78vw;
+      scroll-snap-align: start;
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('about');
+
+const pillars = [
+  {
+    title: 'Design to dispatch',
+    text: 'In-house CAD engineering, VMC machining, fabrication, assembly, and runoff testing under one roof.',
+  },
+  {
+    title: 'Built to your drawing',
+    text: 'Every jig, fixture, gauge, die, and SPM is custom-engineered around your component and takt time.',
+  },
+  {
+    title: 'Round-the-clock support',
+    text: 'Experienced cross-functional engineers ready to support your production line whenever required.',
+  },
+];
+---
+
+<section
+  class="deck-panel deck-panel--white"
+  id="about"
+  data-panel-id={config.id}
+  style="--panel-z: 4"
+  aria-labelledby="about-heading"
+>
+  <VerticalRail label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content">
+    <div class="nt-inner">
+      <div class="about-head" data-anim data-anim-start="0.02" data-anim-end="0.38" data-anim-y="40" data-m-rise>
+        <p class="nt-eyebrow">Newtech · Gurugram</p>
+        <h2 class="nt-heading" id="about-heading">
+          Precision tooling and automation from Gurugram
+        </h2>
+        <p class="nt-lead">
+          Newtech Engineering &amp; Automation is a specialised manufacturing and engineering
+          service provider. We design and produce jigs, fixtures, gauges, dies and special purpose
+          machines that meet your exact requirements.
+        </p>
+      </div>
+
+      <div class="pillars-grid">
+        {pillars.map((pillar, idx) => (
+          <article
+            class="pillar-card"
+            data-anim
+            data-anim-start={(0.2 + idx * 0.14).toFixed(2)}
+            data-anim-end={(0.56 + idx * 0.14).toFixed(2)}
+            data-anim-y="44"
+            data-m-rise
+          >
+            <h3>{pillar.title}</h3>
+            <p>{pillar.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .about-head {
+    margin-bottom: clamp(28px, 4vw, 48px);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .pillar-card {
+    background: var(--s);
+    border: 1px solid var(--line-light);
+    border-top: 4px solid var(--b);
+    border-radius: var(--r-md);
+    padding: clamp(22px, 2.8vw, 32px);
+  }
+
+  .pillar-card h3 {
+    margin: 0 0 10px;
+    font-family: var(--font-display);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .pillar-card p {
+    margin: 0;
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink-muted);
+  }
+
+  @media (max-width: 900px) {
+    .pillars-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>

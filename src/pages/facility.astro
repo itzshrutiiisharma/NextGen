@@ -1,0 +1,129 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { MACHINES, STATS } from '@/data/content';
+---
+
+<PageLayout
+  title="Facility & Machines | Newtech Engineering & Automation"
+  description="In-house VMC, milling machines, surface grinders, lathe, welding sets, tapping machine, and DG backup in Basai Industrial Area, Gurugram."
+>
+  <section class="subpage-hero">
+    <div class="nt-inner">
+      <p class="nt-eyebrow nt-eyebrow--dark">Basai Industrial Area · Gurugram</p>
+      <h1 class="nt-heading">Machines in house</h1>
+      <p class="nt-lead nt-lead--dark">
+        Complete machining, surface grinding, welding, and assembly capability backed by a team of
+        20 engineers, staff, and shop-floor associates.
+      </p>
+    </div>
+  </section>
+
+  <section class="subpage-body subpage-body--dark">
+    <div class="nt-inner">
+      <div class="fac-stats">
+        {STATS.map((stat) => (
+          <div class="fac-stat">
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="fac-table-wrap">
+        <table class="fac-table">
+          <thead>
+            <tr>
+              <th>Machine</th>
+              <th>Department</th>
+              <th>Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+            {MACHINES.map((m) => (
+              <tr>
+                <td>{m.name}</td>
+                <td class="mono">{m.group}</td>
+                <td class="qty">{m.qty}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .fac-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin-bottom: 42px;
+  }
+
+  .fac-stat {
+    padding: 24px;
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .fac-stat strong {
+    display: block;
+    font-family: var(--font-display);
+    font-size: 46px;
+    color: var(--y);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .fac-stat span {
+    font-size: 14px;
+    color: #d7e2f5;
+  }
+
+  .fac-table-wrap {
+    overflow-x: auto;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: var(--r-md);
+  }
+
+  .fac-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 480px;
+  }
+
+  .fac-table th,
+  .fac-table td {
+    padding: 16px 20px;
+    text-align: left;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .fac-table th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--y);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .fac-table tr:last-child td {
+    border-bottom: 0;
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: #9bb1d6;
+  }
+
+  .qty {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--y);
+  }
+</style>

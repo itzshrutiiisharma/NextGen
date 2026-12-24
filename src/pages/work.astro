@@ -1,0 +1,97 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { WORK_GALLERY } from '@/data/content';
+---
+
+<PageLayout
+  title="Our Work | Newtech Engineering & Automation"
+  description="Shop floor builds and design desk projects: welding fixtures, checking gauges, rotary indexing SPMs, robotic cells, and roller conveyors."
+>
+  <section class="subpage-hero">
+    <div class="nt-inner">
+      <p class="nt-eyebrow nt-eyebrow--dark">Selected Projects</p>
+      <h1 class="nt-heading">From our shop floor and design desk</h1>
+      <p class="nt-lead nt-lead--dark">
+        Fixtures, inspection gauges, automated stations, robotic cells, and conveyor systems
+        engineered for Indian manufacturing floors.
+      </p>
+    </div>
+  </section>
+
+  <section class="subpage-body subpage-body--white">
+    <div class="nt-inner gallery-grid">
+      {WORK_GALLERY.map((item, idx) => (
+        <figure class="g-card">
+          <div class="g-card__img">
+            <img src={item.image} alt={item.title} loading="lazy" decoding="async" />
+            <span>{item.category}</span>
+          </div>
+          <figcaption>
+            <strong>{String(idx + 1).padStart(2, '0')}</strong>
+            <span>{item.title}</span>
+          </figcaption>
+        </figure>
+      ))}
+    </div>
+  </section>
+</PageLayout>
+
+<style>
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+
+  .g-card {
+    margin: 0;
+    border-radius: var(--r-md);
+    background: var(--s);
+    border: 1px solid var(--line-light);
+    overflow: hidden;
+  }
+
+  .g-card__img {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #0e1d3c;
+  }
+
+  .g-card__img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .g-card__img span {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(8, 21, 52, 0.9);
+    color: var(--y);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .g-card figcaption {
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    padding: 16px 18px;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 16px;
+  }
+
+  .g-card figcaption strong {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--b);
+  }
+</style>

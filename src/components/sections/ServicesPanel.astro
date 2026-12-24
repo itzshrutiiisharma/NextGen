@@ -1,0 +1,147 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { SERVICES } from '@/data/content';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('services');
+---
+
+<section
+  class="deck-panel deck-panel--light"
+  id="services"
+  data-panel-id={config.id}
+  style="--panel-z: 5"
+  aria-labelledby="services-heading"
+>
+  <VerticalRail index={config.index} label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content services-layout">
+    <div class="nt-inner services-inner">
+      <div class="services-head" data-anim data-anim-start="0" data-anim-end="0.18" data-anim-y="28" data-m-rise>
+        <p class="nt-eyebrow">What we build</p>
+        <h2 class="nt-heading" id="services-heading">What we build for you</h2>
+        <p class="nt-lead">
+          Each discipline stacks in order as you scroll — covering fixtures, gauges, dies, SPMs,
+          robotics and structural fabrication.
+        </p>
+        <a href="/services" class="services-page-link">Open full Services page →</a>
+      </div>
+
+      <div class="services-deck">
+        {SERVICES.map((service, i) => (
+          <article
+            class="svc-card"
+            data-service-card
+            data-m-rise
+            style={`--bg: ${service.bg}; --fg: ${service.fg}; --ac: ${service.accent}; --bd: ${service.border};`}
+          >
+            <div class="svc-card__meta">
+              <span>{String(i + 1).padStart(2, '0')} / 06</span>
+              <span>{service.tag}</span>
+            </div>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .services-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .services-page-link {
+    display: inline-flex;
+    margin-top: 22px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--b);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .services-deck {
+    position: relative;
+    height: min(440px, 60svh);
+  }
+
+  .svc-card {
+    position: absolute;
+    inset: 0 0 auto 0;
+    min-height: min(300px, 42svh);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--r-lg);
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--bd);
+    box-shadow: 0 -10px 30px rgba(8, 21, 52, 0.16);
+    will-change: transform, opacity;
+  }
+
+  .svc-card__meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 12px;
+    border-bottom: 1px solid currentColor;
+    border-bottom-color: color-mix(in srgb, currentColor 20%, transparent);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .svc-card__meta span:first-child {
+    color: var(--ac);
+  }
+
+  .svc-card h3 {
+    margin: 18px 0 10px;
+    font-family: var(--font-display);
+    font-size: clamp(26px, 2.8vw, 36px);
+    font-weight: 700;
+    line-height: 1.08;
+  }
+
+  .svc-card p {
+    margin: 0;
+    font-size: clamp(15px, 1.15vw, 17px);
+    line-height: 1.6;
+    opacity: 0.9;
+  }
+
+  @media (max-width: 900px) {
+    .services-inner {
+      grid-template-columns: 1fr;
+    }
+
+    .services-deck {
+      position: static;
+      height: auto;
+      display: grid;
+      gap: 14px;
+    }
+
+    .svc-card {
+      position: relative;
+      min-height: 0;
+      transform: none !important;
+      opacity: 1 !important;
+    }
+  }
+</style>

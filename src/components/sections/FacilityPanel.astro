@@ -1,0 +1,137 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { MACHINES } from '@/data/content';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('facility');
+---
+
+<section
+  class="deck-panel deck-panel--dark"
+  id="facility"
+  data-panel-id={config.id}
+  style="--panel-z: 7"
+  aria-labelledby="facility-heading"
+>
+  <VerticalRail index={config.index} label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content">
+    <div class="nt-inner">
+      <div class="fac-head" data-anim data-anim-start="0.02" data-anim-end="0.32" data-anim-y="32" data-m-rise>
+        <div>
+          <p class="nt-eyebrow nt-eyebrow--dark">Basai Industrial Area · Gurugram</p>
+          <h2 class="nt-heading" id="facility-heading">Machines in house</h2>
+        </div>
+        <a href="/facility" class="fac-link">Equipment specs →</a>
+      </div>
+
+      <div class="machine-grid" role="list" aria-label="In-house machines and quantities">
+        {MACHINES.map((machine, idx) => (
+          <article
+            class="machine-card"
+            role="listitem"
+            data-anim
+            data-anim-start={(0.12 + idx * 0.07).toFixed(2)}
+            data-anim-end={(0.42 + idx * 0.07).toFixed(2)}
+            data-anim-y="40"
+            data-m-rise
+          >
+            <div class="machine-top">
+              <strong class="machine-qty">{machine.qty}</strong>
+              <span class="machine-group">{machine.group}</span>
+            </div>
+            <span class="machine-name">{machine.name}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .fac-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: clamp(24px, 3.2vw, 38px);
+  }
+
+  .fac-head .nt-heading {
+    margin-bottom: 0;
+  }
+
+  .fac-link {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--y);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .machine-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .machine-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    padding: clamp(18px, 2.4vw, 26px);
+    border-radius: var(--r-md);
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .machine-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+  }
+
+  .machine-qty {
+    font-family: var(--font-display);
+    font-size: clamp(38px, 3.6vw, 50px);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--y);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .machine-group {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #9bb1d6;
+  }
+
+  .machine-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: #edf2ff;
+  }
+
+  @media (max-width: 900px) {
+    .machine-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .machine-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

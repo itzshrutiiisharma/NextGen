@@ -1,0 +1,184 @@
+/* ==========================================================================
+   SHEET-OVER-SHEET SCROLL DECK
+   Desktop (>= 901px): Single sticky 100svh stage; each panel glides up over
+   the previous panel strictly AFTER the previous panel's animation completes.
+   Mobile (<= 900px): Dedicated touch-first responsive stacked cards flow.
+   ========================================================================== */
+
+.deck-track {
+  position: relative;
+  width: 100%;
+  background: var(--n);
+}
+
+.deck-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--n);
+}
+
+.deck-panel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: var(--rail-w) minmax(0, 1fr);
+  overflow: hidden;
+  will-change: transform, opacity;
+  box-shadow: 0 -22px 60px rgba(4, 10, 26, 0.42);
+  transform-origin: center top;
+}
+
+/* Hero & Arm span full bleed behind/with optional rail */
+.deck-panel--full {
+  display: block;
+}
+
+.deck-panel__content {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 90px clamp(20px, 4vw, 60px) 36px;
+  overflow: hidden;
+}
+
+/* Subtle top shade overlay controlled by JS as the next panel slides over */
+.deck-panel__dim {
+  position: absolute;
+  inset: 0;
+  background: #040a1a;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+/* Panel surface themes */
+.deck-panel--dark {
+  background: var(--n);
+  color: var(--white);
+}
+
+.deck-panel--white {
+  background: var(--white);
+  color: var(--ink);
+}
+
+.deck-panel--light {
+  background: var(--s);
+  color: var(--ink);
+}
+
+.deck-panel--amber {
+  background: var(--y);
+  color: var(--n);
+}
+
+.deck-panel--blue {
+  background: var(--b);
+  color: var(--white);
+}
+
+/* Inner item transition driven smoothly by panel hold progress (0 -> 1) */
+[data-anim] {
+  will-change: transform, opacity;
+}
+
+/* ==========================================================================
+   MOBILE EXPERIENCE (<= 900px) — Separate natural touch-scroll stack layout
+   ========================================================================== */
+@media (max-width: 900px) {
+  .deck-track {
+    height: auto !important;
+  }
+
+  .deck-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck-panel {
+    position: relative !important;
+    inset: auto;
+    height: auto;
+    min-height: 82svh;
+    grid-template-columns: 1fr;
+    transform: none !important;
+    opacity: 1 !important;
+    overflow: visible;
+    box-shadow: 0 -10px 28px rgba(4, 10, 26, 0.22);
+  }
+
+  /* Keep subtle sheet-over-sheet sticky stacking ONLY on non-tall sections */
+  .deck-panel--mobile-sticky {
+    position: sticky !important;
+    top: 0;
+    z-index: var(--panel-z, 1);
+  }
+
+  .deck-panel--full {
+    min-height: 100svh;
+  }
+
+  .deck-panel__content {
+    height: auto;
+    padding: 28px 20px 56px;
+    justify-content: flex-start;
+  }
+
+  .deck-panel__dim {
+    display: none;
+  }
+
+  /* Mobile scroll reveal helper (bidirectional) */
+  [data-m-rise] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-m-rise].is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-track {
+    height: auto !important;
+  }
+
+  .deck-stage {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .deck-panel {
+    position: relative !important;
+    height: auto;
+    min-height: 75svh;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  .deck-panel__dim {
+    display: none;
+  }
+
+  [data-anim],
+  [data-m-rise] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

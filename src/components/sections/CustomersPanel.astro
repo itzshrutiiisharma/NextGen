@@ -1,0 +1,298 @@
+---
+import { getPanelConfig } from '@/config/deck';
+import { CUSTOMER_FEEDBACK, CUSTOMERS } from '@/data/content';
+import VerticalRail from '@/components/ui/VerticalRail.astro';
+
+const config = getPanelConfig('customers');
+const loopItems = [...CUSTOMERS, ...CUSTOMERS];
+---
+
+<section
+  class="deck-panel deck-panel--amber"
+  id="customers"
+  data-panel-id={config.id}
+  style="--panel-z: 3"
+  aria-labelledby="customers-heading"
+>
+  <VerticalRail label={config.railLabel} tone={config.tone} />
+
+  <div class="deck-panel__content customers-content">
+    <div
+      class="nt-inner customers-head"
+      data-anim
+      data-anim-start="0.02"
+      data-anim-end="0.32"
+      data-anim-y="28"
+      data-m-rise
+    >
+      <div>
+        <p class="nt-eyebrow customers-eyebrow">Trusted OEM &amp; Tier-1 Network</p>
+        <h2 class="nt-heading customers-title" id="customers-heading">Our valued customers</h2>
+      </div>
+
+      <div class="rating-badge" aria-label="Sample average rating 4.9 out of 5">
+        <strong class="rating-badge__score">4.9</strong>
+        <div class="rating-badge__meta">
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <small>Sample rating · replace with live reviews</small>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mq"
+      aria-label="Customer list"
+      data-anim
+      data-anim-start="0.08"
+      data-anim-end="0.4"
+      data-anim-y="22"
+      data-m-rise
+    >
+      <div class="mq__track">
+        {loopItems.map((customer) => (
+          <span class="mq__item">
+            <i aria-hidden="true"></i>
+            {customer}
+          </span>
+        ))}
+      </div>
+    </div>
+
+    <div class="nt-inner fb-wrap">
+      <div class="fb-grid">
+        {CUSTOMER_FEEDBACK.map((item, idx) => (
+          <article
+            class="fb-card"
+            data-anim
+            data-anim-start={(0.18 + idx * 0.14).toFixed(2)}
+            data-anim-end={(0.54 + idx * 0.14).toFixed(2)}
+            data-anim-y="42"
+            data-m-rise
+          >
+            <div class="fb-card__top">
+              <span class="fb-stars" aria-label={`${item.rating} out of 5 stars`}>
+                {'★'.repeat(item.rating)}
+              </span>
+              <span class="fb-score">{item.score} / 5</span>
+            </div>
+
+            <p class="fb-quote">“{item.quote}”</p>
+
+            <footer class="fb-author">
+              <strong>{item.author}</strong>
+              <span>{item.sector}</span>
+            </footer>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <div class="deck-panel__dim" data-panel-dim aria-hidden="true"></div>
+</section>
+
+<style>
+  .customers-content {
+    padding-right: 0;
+  }
+
+  .customers-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px 28px;
+    margin-bottom: 22px;
+    padding-right: clamp(20px, 4vw, 60px);
+  }
+
+  .customers-eyebrow {
+    color: var(--n);
+  }
+
+  .customers-eyebrow::before {
+    background: var(--n);
+  }
+
+  .customers-title {
+    max-width: none;
+    color: var(--n);
+    margin-bottom: 0;
+  }
+
+  .rating-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 18px;
+    border-radius: var(--r-md);
+    background: var(--n);
+    color: #fff;
+  }
+
+  .rating-badge__score {
+    font-family: var(--font-display);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--y);
+  }
+
+  .rating-badge__meta {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .rating-stars {
+    color: var(--y);
+    font-size: 15px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .rating-badge__meta small {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+    color: #b7c8e6;
+  }
+
+  .mq {
+    width: 100%;
+    overflow: hidden;
+    border-top: 1px solid rgba(8, 21, 52, 0.22);
+    border-bottom: 1px solid rgba(8, 21, 52, 0.22);
+    padding: 18px 0;
+    margin-bottom: clamp(24px, 3.6vw, 38px);
+  }
+
+  .mq__track {
+    display: flex;
+    width: max-content;
+    animation: mq-scroll 26s linear infinite;
+  }
+
+  .mq__item {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    margin-right: 44px;
+    font-family: var(--font-display);
+    font-size: clamp(20px, 2.3vw, 30px);
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--n);
+  }
+
+  .mq__item i {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--n);
+    opacity: 0.45;
+  }
+
+  .mq:hover .mq__track {
+    animation-play-state: paused;
+  }
+
+  @keyframes mq-scroll {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  .fb-wrap {
+    padding-right: clamp(20px, 4vw, 60px);
+  }
+
+  .fb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .fb-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+    background: var(--n);
+    color: #ffffff;
+    border-radius: var(--r-md);
+    padding: clamp(20px, 2.4vw, 28px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 14px 30px rgba(8, 21, 52, 0.16);
+  }
+
+  .fb-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .fb-stars {
+    color: var(--y);
+    font-size: 16px;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+
+  .fb-score {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #c2d1eb;
+  }
+
+  .fb-quote {
+    margin: 0;
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+    color: #eef3ff;
+    flex: 1;
+  }
+
+  .fb-author {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .fb-author strong {
+    font-family: var(--font-display);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--y);
+  }
+
+  .fb-author span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #a9bde0;
+  }
+
+  @media (max-width: 900px) {
+    .customers-content {
+      padding-right: 20px;
+    }
+
+    .customers-head,
+    .fb-wrap {
+      padding-right: 0;
+    }
+
+    .fb-grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+  }
+</style>

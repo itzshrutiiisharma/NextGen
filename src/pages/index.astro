@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Header from '@/components/layout/Header.astro';
+import HeroPanel from '@/components/sections/HeroPanel.astro';
+import ArmPanel from '@/components/sections/ArmPanel.astro';
+import CustomersPanel from '@/components/sections/CustomersPanel.astro';
+import AboutPanel from '@/components/sections/AboutPanel.astro';
+import ServicesPanel from '@/components/sections/ServicesPanel.astro';
+import WorkPanel from '@/components/sections/WorkPanel.astro';
+import FacilityPanel from '@/components/sections/FacilityPanel.astro';
+import StrengthsPanel from '@/components/sections/StrengthsPanel.astro';
+import ContactPanel from '@/components/sections/ContactPanel.astro';
+import '@/styles/deck.css';
+---
+
+<BaseLayout>
+  <Header mode="deck" />
+
+  <main class="deck-track" data-deck-track>
+    <div class="deck-stage">
+      <HeroPanel />
+      <ArmPanel />
+      <CustomersPanel />
+      <AboutPanel />
+      <ServicesPanel />
+      <WorkPanel />
+      <FacilityPanel />
+      <StrengthsPanel />
+      <ContactPanel />
+    </div>
+  </main>
+
+  <script>
+    import { initDeckEngine } from '@/lib/deck/engine';
+    import { initRoboticArm } from '@/lib/arm';
+    import { initContactForm } from '@/lib/contact';
+    import { initMobileExperience } from '@/lib/mobile';
+
+    initDeckEngine();
+    initRoboticArm();
+    initContactForm();
+    initMobileExperience();
+  </script>
+</BaseLayout>

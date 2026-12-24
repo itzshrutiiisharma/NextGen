@@ -1,0 +1,172 @@
+---
+import PageLayout from '@/layouts/PageLayout.astro';
+import { CONTACT_INFO, SITE_META } from '@/config/site';
+---
+
+<PageLayout
+  title="Request a Quote | Newtech Engineering & Automation"
+  description="Contact Newtech Engineering & Automation in Gurugram for jigs, fixtures, gauges, dies, SPMs, robotic cells, and fabrication quotes."
+>
+  <section class="subpage-hero">
+    <div class="nt-inner">
+      <p class="nt-eyebrow nt-eyebrow--dark">Direct Engineering Desk</p>
+      <h1 class="nt-heading">Talk to us about your part</h1>
+      <p class="nt-lead nt-lead--dark">
+        Share your drawing requirements, volumes, or automation target. We respond quickly from
+        Gurugram.
+      </p>
+    </div>
+  </section>
+
+  <section class="subpage-body subpage-body--light">
+    <div class="nt-inner contact-page">
+      <div class="contact-card">
+        <h2>{CONTACT_INFO.people}</h2>
+        <div class="links">
+          {CONTACT_INFO.phones.map((p) => (
+            <a href={p.href}>{p.display}</a>
+          ))}
+        </div>
+        <div class="links">
+          {CONTACT_INFO.emails.map((e) => (
+            <a href={`mailto:${e}`}>{e}</a>
+          ))}
+        </div>
+        <dl>
+          <dt>Works</dt>
+          <dd>{CONTACT_INFO.worksAddress}</dd>
+          <dt>Registered office</dt>
+          <dd>{CONTACT_INFO.registeredOffice}</dd>
+          <dt>GSTIN</dt>
+          <dd>{SITE_META.gstin}</dd>
+        </dl>
+      </div>
+
+      <form class="quote-form" data-contact-form novalidate>
+        <label>
+          <span>Your name</span>
+          <input type="text" name="n" required placeholder="Your full name" />
+        </label>
+        <label>
+          <span>Company</span>
+          <input type="text" name="c" placeholder="Company or plant name" />
+        </label>
+        <label>
+          <span>What do you need?</span>
+          <textarea
+            name="m"
+            rows="6"
+            required
+            placeholder="Jigs, fixtures, gauge, die, SPM, robotic cell or fabrication details..."
+          ></textarea>
+        </label>
+        <button type="submit" class="nt-btn submit-btn">Open email to send</button>
+        <p class="status" role="status" aria-live="polite" data-form-status></p>
+      </form>
+    </div>
+  </section>
+
+  <script>
+    import { initContactForm } from '@/lib/contact';
+    initContactForm();
+  </script>
+</PageLayout>
+
+<style>
+  .contact-page {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 32px;
+    align-items: start;
+  }
+
+  .contact-card,
+  .quote-form {
+    padding: clamp(24px, 3vw, 36px);
+    border-radius: var(--r-md);
+    background: var(--white);
+    border: 1px solid var(--line-light);
+    color: var(--ink);
+  }
+
+  .contact-card h2 {
+    margin: 0 0 18px;
+    font-family: var(--font-display);
+    font-size: 26px;
+  }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .links a {
+    color: var(--b);
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  dl {
+    margin: 24px 0 0;
+    padding-top: 20px;
+    border-top: 1px solid var(--line-light);
+  }
+
+  dt {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-top: 14px;
+  }
+
+  dd {
+    margin: 4px 0 0;
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .quote-form label {
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .quote-form label span {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .quote-form input,
+  .quote-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #b4c0d4;
+    border-radius: var(--r-sm);
+    font-size: 15px;
+    color: var(--ink);
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+
+  .status {
+    margin: 12px 0 0;
+    font-size: 13px;
+    color: var(--b);
+  }
+
+  .status.is-error {
+    color: #c22727;
+  }
+</style>
